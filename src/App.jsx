@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 import Navber from './components/Navber'
 import StatusCard from './components/StatusCard'
@@ -12,10 +12,14 @@ function App() {
   const [status, setStatus] = useState("applied");
   const [date, setDate] = useState("");
   const [link, setLink] = useState("");
-  const [application, setApplication] = useState([
-    {id:1, company: "Glamlens", role:"Frontend developer", status: "applied", date:"2026-12-29", link:""},
-    {id:2, company:"Brainers Labs", role:"Full Stack Developer", status:"interview", date:"2026-12-29", link:""}
-  ])
+  const [application, setApplication] = useState(()=>{
+    const storedApplication = localStorage.getItem("application");
+    return storedApplication ? JSON.parse(storedApplication) : [];
+  });
+
+  useEffect(()=>{
+    localStorage.setItem("application", JSON.stringify(application));
+  }, [application])
   const total = application.length;
   const applied = application.filter((job)=>job.status === "applied").length;
   const interview = application.filter((job)=>job.status === "interview").length;
